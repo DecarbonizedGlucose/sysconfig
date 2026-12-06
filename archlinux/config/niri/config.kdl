@@ -1,0 +1,552 @@
+// This config is in the KDL format: https://kdl.dev
+// "/-" comments out the following node.
+// Check the wiki for a full description of the configuration:
+// https://yalter.github.io/niri/Configuration:-Introduction
+
+// Input device configuration.
+// Find the full list of options on the wiki:
+// https://yalter.github.io/niri/Configuration:-Input
+input {
+    keyboard {
+        xkb {
+        }
+    }
+
+    touchpad {
+        tap
+        accel-speed 0
+        accel-profile "flat"
+        scroll-method "two-finger"
+        // disabled-on-external-mouse
+    }
+
+    mouse {
+    }
+
+    trackpoint {
+        accel-speed 0.5
+        accel-profile "adaptive"
+    }
+}
+
+//output "AU Optronics 0x7EAD 0x00007EAD" { // eDP-1 or eDP-2
+//    mode "1920x1080@144.00"
+//    scale 1.25
+//    transform "normal"
+//    position x=0 y=0
+//}
+
+/*
+output "Stargate Technology HDMI Unknown" { // 2K tiny monitor
+    mode "2048x1536@60.00"
+    scale 2.0
+    transform "270"
+    //position x=2048 y=1152
+    position x=1536 y=0
+}*/
+
+// 家里的低配显示器
+// output "HDMI-A-1" {
+//     mode "1920x1080@60"
+//     //scale 1.0
+//     scale 1.25
+//     transform "normal"
+//     //position x=-192 y=-1080
+//     position x=0 y=-864
+// }
+
+// 坐标系：
+// +--------->  x
+// |
+// |
+// |
+// v
+//
+// y
+
+// ThinkPad
+output "eDP-1" {
+    mode "3072x1920@120.00"
+    scale 2.00
+    transform "normal"
+    position x=0 y=0
+}
+
+// 27寸 2K 显示器 125%
+
+output "HKC OVERSEAS LIMITED S2716Q 0000000000001" {
+    mode "2560x1440@100.000" // 要带小数点，因为是字符串匹配
+    //mode "2560x1440@74.998"
+
+    // 1.25 scale
+    //scale 1.25
+    //transform "normal"
+    //position x=1536 y=0 // 左右摆放
+    //position x=-256 y=-1152 // 上下摆放
+
+    // 1.5 scale
+    scale 1.5
+    transform "normal"
+    position x=-85 y=-960
+}
+
+// Settings that influence how windows are positioned and sized.
+// Find more information on the wiki:
+// https://yalter.github.io/niri/Configuration:-Layout
+layout {
+    gaps 4
+    center-focused-column "never"
+
+    // You can customize the widths that "switch-preset-column-width" (Mod+R) toggles between.
+    preset-column-widths {
+        proportion 0.5
+        proportion 0.75
+        proportion 1.0
+    }
+
+    preset-window-heights {
+        proportion 0.5
+        proportion 1.0
+    }
+
+    default-column-width {}
+
+    //focus-ring {
+    //    off
+    //    width 4
+    //    active-color "#9b6fffff"
+    //    inactive-color "#24dfbaff"
+    //}
+
+    focus-ring {
+        off
+        width 4
+        //active-gradient from="#76FFE3BB" to="#C4FF01BB" angle=135
+        active-color "#FFFFFF88"
+        //active-gradient from="#FFFFFFBB" to="#000000BB" angle=90
+        //active-color "#00000099"
+        inactive-color "#FFFFFF00"
+    }
+
+    border {
+        off
+        width 2
+        active-color "#9b6fffff"
+        inactive-color "#24dfbaff"
+
+        // Color of the border around windows that request your attention.
+        urgent-color "#0040ffff"
+    }
+
+    // You can enable drop shadows for windows.
+    shadow {
+        // Uncomment the next line to enable shadows.
+        // on
+
+        // Softness controls the shadow blur radius.
+        softness 30
+
+        // Spread expands the shadow.
+        spread 5
+
+        // Offset moves the shadow relative to the window.
+        offset x=0 y=5
+
+        // You can also change the shadow color and opacity.
+        color "#0007"
+    }
+
+    struts {
+        left 0
+        right 0
+        top 0
+        bottom 0
+    }
+}
+
+environment {
+    XDG_CURRENT_DESKTOP "niri"
+
+    // For Fcitx5
+    //GTK_IM_MODULE "fcitx"
+    QT_IM_MODULE "fcitx"
+    XMODIFIERS "@im=fcitx"
+    SDL_IM_MODULE "fcitx"
+    GLFW_IM_MODULE "ibus"
+    QT_IM_MODULES "wayland;fcitx;ibus"
+
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
+
+debug {
+    //deactivate-unfocused-windows
+    //disable-pipewire-dmabuf
+}
+
+//spawn-at-startup "snixembed"
+spawn-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "gnome-keyring-daemon --start --components=pkcs11,secrets,ssh,gpg"
+spawn-at-startup "waybar"
+//spawn-at-startup "swww-daemon"
+spawn-sh-at-startup "/home/decglu/.config/my_wallpaper/show.sh"
+spawn-at-startup "copyq"
+spawn-sh-at-startup "fcitx5 -d"
+//spawn-sh-at-startup "ibus start --type wayland"
+//spawn-at-startup "xwayland-sttellite"
+
+hotkey-overlay {
+    // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
+    skip-at-startup
+}
+
+// Uncomment this line to ask the clients to omit their client-side decorations if possible.
+// If the client will specifically ask for CSD, the request will be honored.
+// Additionally, clients will be informed that they are tiled, removing some client-side rounded corners.
+// This option will also fix border/focus ring drawing behind some semitransparent windows.
+// After enabling or disabling this, you need to restart the apps for this to take effect.
+prefer-no-csd true
+
+// You can change the path where screenshots are saved.
+// A ~ at the front will be expanded to the home directory.
+// The path is formatted with strftime(3) to give you the screenshot date and time.
+screenshot-path "~/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png"
+
+// You can also set this to null to disable saving screenshots to disk.
+// screenshot-path null
+
+// Animation settings.
+// The wiki explains how to configure individual animations:
+// https://yalter.github.io/niri/Configuration:-Animations
+animations {
+    // Uncomment to turn off all animations.
+    // off
+
+    // Slow down all animations by this factor. Values below 1 speed them up instead.
+    slowdown 1
+}
+
+blur {
+    passes 0
+    offset 6
+    noise 0
+    saturation 1
+}
+
+window-rule {
+    background-effect {
+        xray false
+        // window background wallpaper blur?
+        blur true
+    }
+}
+
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://yalter.github.io/niri/Configuration:-Window-Rules
+
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+    // This app-id regular expression will work for both:
+    // - host Firefox (app-id is "firefox")
+    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Example: enable rounded corners for all windows.
+// (This example rule is commented out with a "/-" in front.)
+window-rule {
+    // Radius on every window
+    geometry-corner-radius 7
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+//window-rule {
+//    match app-id="clash-verge"
+//    default-column-width { proportion 0.5; }
+//    open-on-workspace "workspace-2"
+//}
+
+window-rule {
+    match title="Fcitx5 Input Window"
+    match app-id="org.fcitx.fcitx5"
+    match app-id="fcitx"
+    match title="^citx"
+
+    geometry-corner-radius 0
+    default-column-width {}
+    open-floating true
+}
+
+window-rule {
+    //match app-id="org.gnome.Nautilus"
+    //match app-id="typora"
+    //match app-id="QQ"
+    //match app-id="clash-verge"
+    //opacity 0.90
+}
+
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Suggested binds for running programs: terminal, app launcher, screen locker.
+    Super+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    Super+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Super+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    Super+Alt+L hotkey-overlay-title="Lock and Suspend" { spawn "/home/decglu/.local/bin/suslock"; }
+    Super+E hotkey-overlay-title="Open File Manager: nautilus" { spawn "nautilus"; }
+    //Super+E hotkey-overlay-title="Run a command: fuzzel" { spawn "/home/decglu/.local/bin/run-dialog"; }
+    //Super+Period { spawn "plasma-emojier"; }
+
+    // 音量调节：增加
+    XF86AudioRaiseVolume allow-when-locked=true {
+        spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.04+ && notify-send \"音量: $(pamixer --get-volume)%\" \"设备: $(wpctl inspect @DEFAULT_AUDIO_SINK@ | grep 'node.description' | cut -d'\"' -f2)\" -h int:value:$(pamixer --get-volume) -h string:x-dunst-stack-tag:audio -t 1000"
+    }
+
+    // 音量调节：减少
+    XF86AudioLowerVolume allow-when-locked=true {
+        spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.04- && notify-send \"音量: $(pamixer --get-volume)%\" \"设备: $(wpctl inspect @DEFAULT_AUDIO_SINK@ | grep 'node.description' | cut -d'\"' -f2)\" -h int:value:$(pamixer --get-volume) -h string:x-dunst-stack-tag:audio -t 1000"
+    }
+
+    // 音量调节：静音切换
+    XF86AudioMute allow-when-locked=true {
+        spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && (wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q 'MUTED' && notify-send '音量' '已静音' -i audio-volume-muted -h string:x-dunst-stack-tag:audio -t 1000 || notify-send \"音量: $(pamixer --get-volume)%\" \"设备: $(wpctl inspect @DEFAULT_AUDIO_SINK@ | grep 'node.description' | cut -d'\"' -f2)\" -h int:value:$(pamixer --get-volume) -h string:x-dunst-stack-tag:audio -t 1000)"
+    }
+    // 麦克风静音切换
+    XF86AudioMicMute allow-when-locked=true {
+        spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && notify-send '麦克风' '切换静音状态' -h string:x-dunst-stack-tag:audio -t 1000"
+    }
+
+    // 亮度调节：增加
+    XF86MonBrightnessUp allow-when-locked=true {
+        spawn-sh "brightnessctl --class=backlight set +10% && notify-send '亮度' -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d '%') -h string:x-dunst-stack-tag:backlight -t 1000"
+    }
+    // 亮度调节：减少
+    XF86MonBrightnessDown allow-when-locked=true {
+        spawn-sh "brightnessctl --class=backlight set 10%- && notify-send '亮度' -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d '%') -h string:x-dunst-stack-tag:backlight -t 1000"
+    }
+
+    // Open/close the Overview: a zoomed-out view of workspaces and windows.
+    // You can also move the mouse into the top-left hot corner,
+    // or do a four-finger swipe up on a touchpad.
+    Super+X repeat=false { toggle-overview; }
+
+    Super+Q repeat=false { close-window; }
+    Alt+F4  repeat=false { close-window; }
+
+    // 显示器内变换焦点 Super+各种方向
+
+    Super+Left                { focus-column-left; } // 焦点左移一列
+    //Super+H                   { focus-column-left; }
+    Super+WheelScrollLeft     { focus-column-left; }
+    Super+Shift+WheelScrollUp { focus-column-left; }
+    Super+Right                 { focus-column-right; } // 焦点右移一列
+    //Super+L                     { focus-column-right; }
+    Super+WheelScrollRight      { focus-column-right; }
+    Super+Shift+WheelScrollDown { focus-column-right; }
+    Super+Home  { focus-column-first; } // 焦点移到最左列
+    Super+End   { focus-column-last; } // 焦点移到最右列
+    Super+Down  { focus-window-or-workspace-down; } // 焦点下移一个窗口或工作区
+    //Super+J     { focus-window-or-workspace-down; }
+    Super+Up    { focus-window-or-workspace-up; } // 焦点上移一个窗口或工作区
+    //Super+K     { focus-window-or-workspace-up; }
+    Super+Page_Down                       { focus-workspace-down; } // 焦点下移一个工作区
+    //Super+U                               { focus-workspace-down; }
+    Super+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Super+Page_Up                       { focus-workspace-up; } // 焦点上移一个工作区
+    //Super+I                             { focus-workspace-up; }
+    Super+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+
+    // 焦点切换显示器(Shift)
+
+    Super+Shift+Left  { focus-monitor-left; } // 焦点切换到左侧显示器
+    //Super+Shift+H     { focus-monitor-left; }
+    Super+Shift+Right { focus-monitor-right; } // 焦点切换到右侧显示器
+    //Super+Shift+L     { focus-monitor-right; }
+    Super+Shift+Down  { focus-monitor-down; } // 焦点切换到下方显示器
+    //Super+Shift+J     { focus-monitor-down; }
+    Super+Shift+Up    { focus-monitor-up; } // 焦点切换到上方显示器
+    //Super+Shift+K     { focus-monitor-up; }
+
+    // 列(Alt)移动(Ctrl)
+
+    Alt+Ctrl+Left                { move-column-left; } // 将当前列向左移动
+    //Alt+Ctrl+H                   { move-column-left; }
+    Alt+Ctrl+WheelScrollLeft     { move-column-left; }
+    Alt+Ctrl+Shift+WheelScrollUp { move-column-left; }
+    Alt+Ctrl+Right                 { move-column-right; } // 将当前列向右移动
+    //Alt+Ctrl+L                     { move-column-right; }
+    Alt+Ctrl+WheelScrollRight      { move-column-right; }
+    Alt+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Alt+Ctrl+Home  { move-column-to-first; } // 将当前列移到最左侧
+    Alt+Ctrl+End   { move-column-to-last; } // 将当前列移到最右侧
+    Alt+Ctrl+Page_Down                         { move-column-to-workspace-down; } // 将当前列移动到下一个工作区
+    //Alt+Ctrl+U                                 { move-column-to-workspace-down; }
+    Alt+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Alt+Ctrl+Page_Up                         { move-column-to-workspace-up; } // 将当前列移动到上一个工作区
+    //Alt+Ctrl+I                               { move-column-to-workspace-up; }
+    Alt+Ctrl+WheelScrollUp cooldown-ms=150 { move-column-to-workspace-up; }
+
+    // 窗口(Super)移动(Ctrl)
+
+    Super+Ctrl+Down  { move-window-down-or-to-workspace-down; } // 将当前窗口向下移动或移动到下一个工作区
+    //Super+Ctrl+J     { move-window-down-or-to-workspace-down; }
+    Super+Ctrl+Up    { move-window-up-or-to-workspace-up; } // 将当前窗口向上移动或移动到上一个工作区
+    //Super+Ctrl+K     { move-window-up-or-to-workspace-up; }
+    Super+Shift+Page_Down { move-workspace-down; } // 将当前窗口移动到下一个工作区
+    //Super+Shift+U         { move-workspace-down; }
+    Super+Shift+Page_Up   { move-workspace-up; } // 将当前窗口移动到上一个工作区
+    //Super+Shift+I         { move-workspace-up; }
+
+    // 跨显示器(Shift)列(Alt)移动(Ctrl)
+
+    Alt+Shift+Ctrl+Left  { move-column-to-monitor-left; } // 将当前列移动到左侧显示器
+    //Alt+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Alt+Shift+Ctrl+Right { move-column-to-monitor-right; } // 将当前列移动到右侧显示器
+    //Alt+Shift+Ctrl+L     { move-column-to-monitor-right; }
+    Alt+Shift+Ctrl+Down  { move-column-to-monitor-down; } // 将当前列移动到下方显示器
+    //Alt+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Alt+Shift+Ctrl+Up    { move-column-to-monitor-up; } // 将当前列移动到上方显示器
+    //Alt+Shift+Ctrl+K     { move-column-to-monitor-up; }
+
+    // 跨显示器(Shift)窗口(Super)移动(Ctrl)
+
+    Super+Shift+Ctrl+Left  { move-window-to-monitor-left; } // 将当前窗口移动到左侧显示器
+    Super+Shift+Ctrl+Down  { move-window-to-monitor-down; } // 将当前窗口移动到下方显示器
+    Super+Shift+Ctrl+Up    { move-window-to-monitor-up; } // 将当前窗口移动到上方显示器
+    Super+Shift+Ctrl+Right { move-window-to-monitor-right; } // 将当前窗口移动到右侧显示器
+
+    // 跨显示器(Shift)工作区(Super+Alt)移动(Ctrl)
+    Super+Alt+Shift+Ctrl+Left  { move-workspace-to-monitor-left; } // 将当前工作区移动到左侧显示器
+    Super+Alt+Shift+Ctrl+Down  { move-workspace-to-monitor-down; } // 将当前工作区移动到下方显示器
+    Super+Alt+Shift+Ctrl+Up    { move-workspace-to-monitor-up; } // 将当前工作区移动到上方显示器
+    Super+Alt+Shift+Ctrl+Right { move-workspace-to-monitor-right; } // 将当前工作区移动到右侧显示器
+
+
+    // Similarly, you can bind touchpad scroll "ticks".
+    // Touchpad scrolling is continuous, so for these binds it is split into
+    // discrete intervals.
+    // These binds are also affected by touchpad's natural-scroll, so these
+    // example binds are "inverted", since we have natural-scroll enabled for
+    // touchpads by default.
+    // Mod+TouchpadScrollDown { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+"; }
+    // Mod+TouchpadScrollUp   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
+
+    // You can refer to workspaces by index. However, keep in mind that
+    // niri is a dynamic workspace system, so these commands are kind of
+    // "best effort". Trying to refer to a workspace index bigger than
+    // the current workspace count will instead refer to the bottommost
+    // (empty) workspace.
+    //
+    // For example, with 2 workspaces + 1 empty, indices 3, 4, 5 and so on
+    // will all refer to the 3rd workspace.
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    // Alternatively, there are commands to move just a single window:
+    // Mod+Ctrl+1 { move-window-to-workspace 1; }
+
+    // Switches focus between the current and the previous workspace.
+    // Mod+Tab { focus-workspace-previous; }
+
+    // The following binds move the focused window in and out of a column.
+    // If the window is alone, they will consume it into the nearby column to the side.
+    // If the window is already in a column, they will expel it out.
+    Alt+BracketLeft  { consume-or-expel-window-left; }
+    Alt+BracketRight { consume-or-expel-window-right; }
+
+    Alt+Comma  { consume-window-into-column; } // 将当前窗口吸入到当前列(Super+,)
+    Alt+Period { expel-window-from-column; } // 将底部窗口从当前列移出到右侧(Super+.)
+
+    Super+R { switch-preset-column-width; } // 切换预设列宽
+    // Super+R { switch-preset-column-width-back; } // 切换预设列宽(反向)
+    Super+Shift+R { switch-preset-window-height; } // 切换预设窗口高度
+    Super+Ctrl+R { reset-window-height; } // 重置窗口高度为默认值
+    Super+F { maximize-column; } // 最大化当前列
+    Super+Shift+F { fullscreen-window; } // 窗口全屏
+    Super+Ctrl+F { expand-column-to-available-width; } // 扩展当前列以占用可用宽度
+    Super+C { center-column; } // 居中当前列
+    Super+Ctrl+C { center-visible-columns; } // 居中所有完全可见的列
+
+    // Finer width adjustments.
+    // This command can also:
+    // * set width in pixels: "1000"
+    // * adjust width in pixels: "-5" or "+5"
+    // * set width as a percentage of screen width: "25%"
+    // * adjust width as a percentage of screen width: "-10%" or "+10%"
+    // Pixel sizes use logical, or scaled, pixels. I.e. on an output with scale 2.0,
+    // set-column-width "100" will make the column occupy 200 physical screen pixels.
+    Super+Minus { set-column-width "-5%"; }
+    Super+Equal { set-column-width "+5%"; }
+
+    // Finer height adjustments when in column with other windows.
+    Super+Shift+Minus { set-window-height "-10%"; }
+    Super+Shift+Equal { set-window-height "+10%"; }
+
+    // Move the focused window between the floating and the tiling layout.
+    Super+V       { toggle-window-floating; } // 切换窗口浮动/平铺
+    Super+Shift+V { switch-focus-between-floating-and-tiling; } // 在浮动和堆叠窗口间切换焦点
+
+    // Toggle tabbed column display mode.
+    // Windows in this column will appear as vertical tabs,
+    // rather than stacked on top of each other.
+    Super+W { toggle-column-tabbed-display; } // 切换当前列的标签页显示模式
+
+    // Actions to switch layouts.
+    // Note: if you uncomment these, make sure you do NOT have
+    // a matching layout switch hotkey configured in xkb options above.
+    // Having both at once on the same hotkey will break the switching,
+    // since it will switch twice upon pressing the hotkey (once by xkb, once by niri).
+    // Mod+Space       { switch-layout "next"; }
+    // Mod+Shift+Space { switch-layout "prev"; }
+
+    Print { screenshot; }
+    Super+P { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Super+Ctrl+P { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+    Super+Alt+P { screenshot-window; }
+
+    // Applications such as remote-desktop clients and software KVM switches may
+    // request that niri stops processing the keyboard shortcuts defined here
+    // so they may, for example, forward the key presses as-is to a remote machine.
+    // It's a good idea to bind an escape hatch to toggle the inhibitor,
+    // so a buggy application can't hold your session hostage.
+    //
+    // The allow-inhibiting=false property can be applied to other binds as well,
+    // which ensures niri always processes them, even when an inhibitor is active.
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // The quit action will show a confirmation dialog to avoid accidental exits.
+    Mod+Shift+E { quit; }
+    Ctrl+Alt+Delete { quit; }
+
+    // Powers off the monitors. To turn them back on, do any input like
+    // moving the mouse or pressing any other key.
+    Super+Shift+P { power-off-monitors; }
+}
+
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 32
+    hide-when-typing true
+}
