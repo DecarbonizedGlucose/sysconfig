@@ -1,0 +1,36 @@
+#theme="tokyonight_no_italic"
+#theme="jetbrains_dark"
+#theme="rose_pine"
+#theme="ayu_dark"
+#theme="github_dark_high_contrast"
+#theme="ao"
+#theme="shades_of_purple_super_dark"
+theme="base16_transparent"
+
+[editor]
+bufferline = "always"
+clipboard-provider = "wayland"
+auto-pairs = false
+
+[editor.indent-guides]
+render = true
+character = '┊'
+skip-levels = 0
+
+[editor.whitespace.render]
+space = "all"
+tab = "all"
+nbsp = "all"
+newline = "none"
+
+[editor.whitespace.characters]
+space = "·"       # 空格
+tab = "→"         # Tab
+tabpad = " "      # Tab 后面填充的字符（看起来像 →····）
+nbsp = "⍽"        # 不间断空格
+#newline = "⏎"    # 换行
+
+[editor.statusline]
+left = ["mode", "spinner", "file-name"]
+center = []
+right = ["diagnostics", "position", "position-percentage", "total-line-numbers"]

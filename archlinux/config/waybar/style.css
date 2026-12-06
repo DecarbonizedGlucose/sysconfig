@@ -1,0 +1,278 @@
+@import "colors.css";
+
+/*
+ * 一整条椭圆长条
+ * 整个 waybar 是一根两头圆的长条，所有模块都在里面，不再分段。
+ * 原来的箭头分隔符被隐藏，config 不用改。
+ *
+ * 常用调节：
+ *   整体大小     -> * 里的 font-size
+ *   长条离屏幕边 -> window#waybar > box 的 margin
+ *   长条颜色     -> window#waybar > box 的 background-color
+ */
+
+* {
+    border: none;
+    border-radius: 0;
+    /* font-family: "Google Sans Mono", "GoMono Nerd Font", "Source Han Sans TC"; */
+    font-family: "JetBrains Mono Nerd Font", "Sarasa Gothic TC";
+    font-size: 13px;
+    min-height: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: @on_surface;
+}
+
+window#waybar > box {
+    margin: 6px 4px 0 4px;
+    padding: 0px 8px;
+    border-radius: 999px;
+    background-color: @surface_container;
+    border: 1px solid @outline_variant;
+}
+
+/* 托盘右键菜单保留底色 */
+menu,
+menuitem {
+    background-color: @surface_container;
+    color: @on_surface;
+}
+
+menuitem:hover {
+    background-color: @surface_container_highest;
+}
+
+tooltip {
+    background: @secondary_container;
+    border: 1px solid @outline;
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @on_surface;
+    font-size: 0.89em;
+}
+
+/* 箭头分隔符完全隐藏 */
+#custom-left_div,
+#custom-right_div,
+#custom-left_inv,
+#custom-right_inv {
+    color: transparent;
+    font-size: 1px;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+/* ================= 左侧 ================= */
+
+#workspaces button {
+    font-family: "GoMono Nerd Font";
+    font-size: 0.8em;
+    min-width: 1.6em;
+    padding: 0;
+    margin: 3px 1px;
+    border-radius: 999px;
+    color: @outline;
+}
+
+#workspaces button label {
+    padding: 0;
+    margin: 0;
+}
+
+#workspaces button:hover {
+    background: @surface_container_highest;
+    color: @on_surface;
+}
+
+#workspaces button.active {
+    color: @tertiary;
+}
+
+#workspaces button.urgent {
+    color: @error;
+}
+
+.niri-taskbar button {
+    border-radius: 999px;
+}
+
+.niri-taskbar button:hover {
+    background: @surface_container_highest;
+}
+
+.niri-taskbar button.focused {
+    background: @surface_bright;
+}
+
+#window {
+    padding: 0 0.9em;
+    color: @on_surface_variant;
+}
+
+#window label {
+    font-size: 0.89em;
+}
+
+/* ================= 中间 ================= */
+
+#clock,
+#my_clock {
+    padding: 0 0.6em;
+    color: @error;
+    font-weight: bold;
+}
+
+#bluetooth,
+#network,
+#custom-settings,
+#custom-screenshot,
+#custom-wfrec {
+    color: @secondary;
+    padding: 0 0.35em;
+}
+
+#custom-wfrec.recording {
+    color: @error;
+}
+
+#power-profiles-daemon,
+#custom-colorpicker,
+#idle_inhibitor {
+    color: @tertiary;
+    padding: 0 0.36em;
+}
+
+#power-profiles-daemon.performance {
+    color: @error;
+}
+
+#power-profiles-daemon.power-saver {
+    color: #1aa052;
+}
+
+#custom-applauncher {
+    font-size: 1.3em;
+    padding: 0 0.4em;
+    color: @primary;
+}
+
+#custom-cava,
+#mpris {
+    color: @primary;
+    padding: 0 0.39em;
+}
+
+/* ================= 右侧 ================= */
+
+#custom-updates {
+    padding: 0 0.3em;
+    color: @error;
+}
+
+#tray {
+    padding: 0 0.4em;
+}
+
+#tray > .needs-attention {
+    background: @error_container;
+    border-radius: 999px;
+}
+
+#custom-ddcutil-day,
+#custom-ddcutil-night,
+#custom-ddcutil-sleep,
+#custom-separator,
+#backlight {
+    color: @tertiary;
+    padding: 0 0.3em;
+}
+
+#backlight-slider,
+#pulseaudio-slider {
+    padding: 0 0.3em;
+}
+
+#backlight-slider slider,
+#pulseaudio-slider slider {
+    min-height: 0;
+    min-width: 0;
+    opacity: 0;
+    background-image: none;
+}
+
+#backlight-slider trough,
+#pulseaudio-slider trough {
+    min-height: 0.5em;
+    min-width: 4.4em;
+    border-radius: 999px;
+    background-color: @surface_container_highest;
+}
+
+#backlight-slider highlight,
+#pulseaudio-slider highlight {
+    min-width: 0.5em;
+    border-radius: 999px;
+    background-color: @tertiary;
+}
+
+#privacy {
+    padding: 0 0.39em;
+    color: @error;
+}
+
+#pulseaudio {
+    padding: 0 0 0 0.4em;
+    color: @tertiary;
+}
+
+#battery {
+    color: @secondary;
+    padding: 0 0.6em;
+}
+
+#battery.critical:not(.charging) {
+    color: @error;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#custom-wlogout,
+#custom-reboot,
+#custom-lockscreen,
+#custom-logout {
+    color: @error;
+    padding: 0 0.45em;
+}
+
+#custom-wlogout {
+    font-size: 1.25em;
+    padding: 0 0.2em 0 0.45em;
+}
+
+#clock.date,
+#custom-datelogo {
+    color: @on_secondary_container;
+    padding: 0 0.39em;
+}
+
+#custom-swaync,
+#custom-mako {
+    color: @on_surface;
+    padding: 0 0.6em;
+}
+
+@keyframes blink {
+    to {
+        color: @primary;
+    }
+}

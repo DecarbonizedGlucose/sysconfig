@@ -1,0 +1,181 @@
+# Shades of Purple (Super Dark)
+# Ported from VS Code theme "Shades of Purple (Super Dark)"
+# ahmadawais.shades-of-purple
+
+"ui.background" = { bg = "editor.bg" }
+"ui.background.separator" = { fg = "border" }
+"ui.cursor" = { fg = "editor.bg", bg = "yellow" }
+"ui.cursor.primary" = { fg = "editor.bg", bg = "yellow" }
+"ui.cursor.match" = { bg = "bracket.match" }
+"ui.cursorline.primary" = { bg = "line.highlight" }
+"ui.cursorline.secondary" = { bg = "line.highlight" }
+"ui.cursorcolumn.primary" = { bg = "line.highlight" }
+
+"ui.selection" = { bg = "selection.inactive" }
+"ui.selection.primary" = { bg = "selection" }
+
+"ui.linenr" = { fg = "linenr", bg = "gutter" }
+"ui.linenr.selected" = { fg = "fg", bg = "gutter" }
+
+"ui.statusline" = { fg = "muted", bg = "status" }
+"ui.statusline.inactive" = { fg = "linenr", bg = "status" }
+"ui.statusline.normal" = { fg = "status", bg = "yellow" }
+"ui.statusline.insert" = { fg = "status", bg = "green" }
+"ui.statusline.select" = { fg = "status", bg = "magenta" }
+
+"ui.popup" = { fg = "muted", bg = "widget" }
+"ui.popup.info" = { fg = "fg", bg = "hover" }
+"ui.window" = { fg = "border" }
+"ui.help" = { fg = "muted", bg = "widget" }
+
+"ui.text" = { fg = "muted" }
+"ui.text.focus" = { fg = "fg", modifiers = ["bold"] }
+"ui.text.inactive" = { fg = "linenr" }
+"ui.text.directory" = { fg = "cyan" }
+"ui.text.info" = { fg = "cyan" }
+
+"ui.virtual" = { fg = "whitespace" }
+"ui.virtual.whitespace" = { fg = "whitespace" }
+"ui.virtual.ruler" = { bg = "ruler" }
+"ui.virtual.indent-guide" = { fg = "indent" }
+"ui.virtual.inlay-hint" = { fg = "muted" }
+"ui.virtual.jump-label" = { fg = "yellow", modifiers = ["bold"] }
+
+"ui.menu" = { fg = "muted", bg = "suggest" }
+"ui.menu.selected" = { fg = "fg", bg = "editor.bg" }
+"ui.menu.scroll" = { fg = "yellow", bg = "suggest" }
+
+"ui.highlight" = { bg = "find.other" }
+"ui.highlight.frameline" = { bg = "find.current" }
+
+"ui.bufferline" = { fg = "muted", bg = "editor.bg" }
+"ui.bufferline.active" = { fg = "fg", bg = "widget", underline = { color = "yellow", style = "line" } }
+"ui.bufferline.background" = { bg = "editor.bg" }
+
+"diagnostic.hint" = { underline = { color = "muted", style = "curl" } }
+"diagnostic.info" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+hint = "muted"
+info = "cyan"
+warning = "yellow"
+error = "red"
+
+comment = { fg = "comment", modifiers = ["italic"] }
+
+keyword = "orange"
+"keyword.control" = "orange"
+"keyword.control.conditional" = "orange"
+"keyword.control.import" = "orange"
+"keyword.control.return" = "orange"
+"keyword.control.exception" = "orange"
+"keyword.directive" = "orange"
+"keyword.function" = "magenta"
+"keyword.operator" = "orange"
+"keyword.storage" = "yellow"
+"keyword.storage.type" = "yellow"
+"keyword.storage.modifier" = "mint"
+
+operator = "orange"
+special = "pale.yellow"
+punctuation = "ice"
+"punctuation.delimiter" = "ice"
+"punctuation.bracket" = "ice"
+"punctuation.special" = "pale.yellow"
+
+function = "yellow"
+"function.builtin" = "orange"
+"function.method" = "yellow"
+"function.macro" = "orange"
+"function.special" = "magenta"
+constructor = "yellow"
+
+type = "mint"
+"type.builtin" = "cyan"
+"type.enum.variant" = "pale.yellow"
+
+string = "string"
+"string.regexp" = "pale.yellow"
+"string.special" = "green"
+"string.special.path" = "string"
+"string.special.url" = "yellow"
+"string.special.symbol" = "pink"
+
+constant = "pink"
+"constant.builtin" = "pale.yellow"
+"constant.builtin.boolean" = "pink"
+"constant.numeric" = "pink"
+"constant.character" = "pink"
+"constant.character.escape" = "pale.yellow"
+
+variable = "ice"
+"variable.builtin" = "magenta"
+"variable.parameter" = "cyan"
+"variable.other.member" = "pale.yellow"
+
+label = "orange"
+namespace = "cyan"
+tag = "cyan"
+attribute = "yellow"
+
+"markup.heading" = { fg = "yellow", modifiers = ["bold"] }
+"markup.heading.marker" = "dim"
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "yellow", modifiers = ["underlined"] }
+"markup.link.text" = "muted"
+"markup.link.label" = "yellow"
+"markup.raw" = "cyan"
+"markup.raw.inline" = "muted"
+"markup.raw.block" = "cyan"
+"markup.quote" = "muted"
+"markup.list" = "yellow"
+
+"diff.plus" = "green"
+"diff.minus" = "red"
+"diff.delta" = "purple"
+"diff.delta.moved" = "cyan"
+
+[palette]
+bg = "#131327"
+"editor.bg" = "#191830"
+gutter = "#15152a"
+status = "#15152b"
+widget = "#131327"
+hover = "#161633"
+suggest = "#1F1F41"
+border = "#1F1F41"
+"line.highlight" = "#1F1F41"
+
+fg = "#FFFFFF"
+muted = "#A599E9"
+linenr = "#7870ab"
+ice = "#E1EFFF"
+dim = "#494685"
+
+yellow = "#FAD000"
+"pale.yellow" = "#FFEE80"
+orange = "#FF9D00"
+green = "#3AD900"
+string = "#A5FF90"
+mint = "#80FFBB"
+cyan = "#9EFFFF"
+"cyan.bright" = "#80FCFF"
+pink = "#FF628C"
+magenta = "#FB94FF"
+purple = "#AD70FC"
+comment = "#B362FF"
+red = "#EC3A37"
+
+selection = "#5706a2"
+"selection.inactive" = "#7580B8C0"
+"bracket.match" = "#AD70FC46"
+"find.current" = "#ff7300ab"
+"find.other" = "#FFFF0336"
+whitespace = "#3c3868"
+indent = "#A599E942"
+ruler = "#A599E91C"

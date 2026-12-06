@@ -1,0 +1,37 @@
+inherits = "tokyonight_no_italic"
+
+"ui.background" = "black"
+"ui.text" = { bg = "#000000", fg = "#c0caf5" }
+"ui.window" = { fg = "#000000" }
+"ui.menu" = { bg = "#000000", fg = "#c0caf5" }
+"ui.menu.selected" = { bg = "#1c1c1c" }
+"ui.menu.scroll" = { bg = 1315860, fg = 3883617 }
+"ui.popup" = { bg = "#000000", fg = "#27a1b9" }
+"ui.statusline" = { bg = "#000000", fg = "#a9b1d6" }
+"ui.statusline.inactive" = { bg = "#000000", fg = "#3b4261" }
+"ui.text.focus" = { bg = "#1c1c1c" }
+"ui.text.info" = { bg = "#000000", fg = "#c0caf5" }
+"ui.virtual.inlay-hint" = { bg = "#000000", fg = "#1abc9c" }
+"ui.bufferline.active" = { bg = "#1c1c1c", fg = "#c0caf5" }
+"markup.heading.completion" = { bg = "#000000", fg = "#c0caf5" }
+"markup.heading.hover" = { bg = "#1c1c1c" }
+"markup.raw.inline" = { bg = "#1c1c1c", fg = "#7aa2f7" }
+"diff.delta" = { bg = "#0a0a0a", fg = "#6183bb" }
+"diff.minus" = { bg = "#140a0a", fg = "#914c54" }
+"diff.plus" = { bg = "#0a1414", fg = "#449dab" }
+
+[palette]
+bg = "#000000"
+bg_dark = "#000000"
+bg_dark1 = "#000000"
+bg_float = "#000000"
+bg_highlight = "#1c1c1c"
+bg_popup = "#000000"
+bg_sidebar = "#000000"
+bg_statusline = "#000000"
+bg_visual = "#1c1c1c"
+black = "#000000"
+border = "#000000"
+terminal_black = "#141414"
+"terminal.black" = "#141414"
+"terminal.black_bright" = "#242424"

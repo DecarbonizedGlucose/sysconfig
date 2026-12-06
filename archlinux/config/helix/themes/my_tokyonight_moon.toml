@@ -1,0 +1,2 @@
+inherits = "tokyonight_moon"          # 改成你原本想用的主題名稱
+"ui.background" = {}              # 這行讓背景變透明（清空 bg 設定）
